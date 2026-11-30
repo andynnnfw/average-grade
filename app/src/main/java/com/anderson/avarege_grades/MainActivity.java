@@ -3,6 +3,7 @@ package com.anderson.avarege_grades;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +15,8 @@ public class MainActivity extends AppCompatActivity {
 
     EditText edtGrade1, edtGrade2, edtGrade3, edtGrade4, edtAbsence;
     Button btnCalculate;
+
+   TextView txtResult;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,28 +35,27 @@ public class MainActivity extends AppCompatActivity {
         edtGrade4 = findViewById(R.id.edtGrade4);
         edtAbsence = findViewById(R.id.edtAbsence);
         btnCalculate = findViewById(R.id.btnCalculate);
+        txtResult = findViewById(R.id.txtResult);
 
         btnCalculate.setOnClickListener(v -> calculateGrade());
 
     }
 
     public void calculateGrade(){
-        int grade1 = edtGrade1.getInputType();
-        int grade2 = edtGrade2.getInputType();
-        int grade3 = edtGrade3.getInputType();
-        int grade4 = edtGrade4.getInputType();
-        int numAbsence = edtAbsence.getInputType();
+        double grade1 = Double.parseDouble(edtGrade1.getText().toString());
+        double grade2 = Double.parseDouble(edtGrade2.getText().toString());
+        double grade3 = Double.parseDouble(edtGrade3.getText().toString());
+        double grade4 = Double.parseDouble(edtGrade4.getText().toString());
+        double numAbsence = Double.parseDouble(edtAbsence.getText().toString());
 
+        int totalClasses = 100;
+        double percentAbsence = numAbsence * 100 / totalClasses;
+        double resultGrade = (grade1 + grade2 + grade3 + grade4) / 4;
 
-
-
-        int resultGrade = grade1 + grade2 + grade3 + grade4 / 4;
-
-
-        if (resultGrade >= 7 ) {
-            System.out.println("Student approved!");
+        if (resultGrade >= 7 && percentAbsence <= 25) {
+            txtResult.setText("Student approved!");
         }else {
-            System.out.println("REPPROVED!");
+            txtResult.setText("REPORVED!");
         }
 
 
